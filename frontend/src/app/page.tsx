@@ -1,103 +1,75 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+export default function Dashboard() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="h-screen flex bg-gray-100">
+      {/* Sidebar */}
+      <aside className="w-64 bg-emerald-700 text-white flex flex-col">
+        <div className="px-6 py-4 text-2xl font-bold border-b border-emerald-600">
+          CVA Demo
+        </div>
+        <nav className="flex-1 px-4 py-6 space-y-4">
+          <a href="#" className="block hover:text-emerald-200">Home</a>
+          <a href="#" className="block hover:text-emerald-200">Start Conversation</a>
+          <a href="#" className="block hover:text-emerald-200">Upload Data</a>
+          <a href="#" className="block hover:text-emerald-200">Contact Us</a>
+        </nav>
+        <div className="px-6 py-4 text-sm text-emerald-200 border-t border-emerald-600">
+          © {new Date().getFullYear()} CVA Demo
+        </div>
+      </aside>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Main Content */}
+      <main className="flex-1 flex flex-col p-6 space-y-6 overflow-auto">
+        {/* Header */}
+        <h1 className="text-3xl font-extrabold text-gray-800">
+          Converse Voice Assistant Dashboard
+        </h1>
+        <p className="text-gray-600 max-w-2xl">
+          This demo uses your computer’s microphone to enable conversation with the AI. 
+          Please note that <span className="font-semibold">only English</span> is supported at this time.
+        </p>
+
+        {/* Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1">
+          {/* Conversation History */}
+          <section className="col-span-2 bg-white rounded-xl shadow p-4 flex flex-col h-[400px]">
+            <h2 className="text-xl font-semibold text-gray-700 mb-2">
+              Conversation History
+            </h2>
+            <div className="flex-1 overflow-y-auto border rounded-lg p-4 text-gray-500 bg-gray-50">
+              <p className="italic text-sm">No conversation yet. Start speaking to see the transcript here.</p>
+            </div>
+            <div className="flex gap-4 mt-4">
+              <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg shadow hover:bg-emerald-700">
+                Start Conversation
+              </button>
+              <button className="px-4 py-2 bg-white border border-emerald-600 text-emerald-600 rounded-lg shadow hover:bg-emerald-50">
+                Download Transcript
+              </button>
+            </div>
+          </section>
+
+          {/* Uploaded Files */}
+          <section className="bg-white rounded-xl shadow p-4 flex flex-col h-[400px]">
+            <h2 className="text-xl font-semibold text-gray-700 mb-2">
+              Uploaded Files
+            </h2>
+            <div className="flex-1 overflow-y-auto border rounded-lg p-4 bg-gray-50 text-gray-600">
+              <ul className="list-disc list-inside text-sm">
+                <li>company_policy.pdf</li>
+                <li>faq.docx</li>
+              </ul>
+            </div>
+            <button className="mt-4 px-4 py-2 bg-white border border-emerald-600 text-emerald-600 rounded-lg shadow hover:bg-emerald-50 self-start">
+              Upload Data
+            </button>
+            <p className="mt-2 text-xs text-gray-500">
+              Supported formats: .pdf, .docx, .xlsx, .csv, .txt
+            </p>
+          </section>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
